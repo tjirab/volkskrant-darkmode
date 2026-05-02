@@ -1,0 +1,165 @@
+/* Base variables for themes */
+:root {
+  --vk-dm-bg: #ffffff;
+  --vk-dm-text: #333333;
+  --vk-dm-border: #eeeeee;
+  --vk-dm-link: #1d4ed8;
+}
+
+html.vk-dark-mode.vk-theme-black {
+  --vk-dm-bg: #000000;
+  --vk-dm-bg-alt: #121212;
+  --vk-dm-text: #e0e0e0;
+  --vk-dm-border: #333333;
+  --vk-dm-link: #60a5fa;
+}
+
+html.vk-dark-mode.vk-theme-slate {
+  --vk-dm-bg: #0f172a;
+  --vk-dm-bg-alt: #1e293b;
+  --vk-dm-text: #cbd5e1;
+  --vk-dm-border: #334155;
+  --vk-dm-link: #38bdf8;
+}
+
+/* 1. Global Base */
+html.vk-dark-mode, 
+html.vk-dark-mode body {
+  background-color: var(--vk-dm-bg) !important;
+  color: var(--vk-dm-text) !important;
+}
+
+/* 2. Target the Header and Navigation Area EXTREMELY aggressively */
+html.vk-dark-mode header,
+html.vk-dark-mode [class*="header"],
+html.vk-dark-mode [class*="Header"],
+html.vk-dark-mode [class*="Header"] div,
+html.vk-dark-mode [class*="Header"] section,
+html.vk-dark-mode [class*="Header"] nav,
+html.vk-dark-mode [class*="navigation"],
+html.vk-dark-mode nav,
+html.vk-dark-mode [class*="nav-bar"],
+html.vk-dark-mode [class*="top-bar"] {
+  background-color: var(--vk-dm-bg) !important;
+  color: var(--vk-dm-text) !important;
+  border-color: var(--vk-dm-border) !important;
+}
+
+/* 3. Structural Containers - Catch all white backgrounds */
+html.vk-dark-mode div,
+html.vk-dark-mode section,
+html.vk-dark-mode article,
+html.vk-dark-mode aside,
+html.vk-dark-mode main,
+html.vk-dark-mode footer,
+html.vk-dark-mode [style*="background-color: white"],
+html.vk-dark-mode [style*="background-color: #fff"],
+html.vk-dark-mode [style*="background-color: rgb(255, 255, 255)"],
+html.vk-dark-mode [class*="bg-white"] {
+  background-color: var(--vk-dm-bg); 
+  color: var(--vk-dm-text);
+  border-color: var(--vk-dm-border);
+}
+
+/* 4. Text visibility */
+html.vk-dark-mode h1, html.vk-dark-mode h2, html.vk-dark-mode h3, 
+html.vk-dark-mode h4, html.vk-dark-mode h5, html.vk-dark-mode h6,
+html.vk-dark-mode p, html.vk-dark-mode span, html.vk-dark-mode li,
+html.vk-dark-mode strong, html.vk-dark-mode em, html.vk-dark-mode label {
+  color: var(--vk-dm-text) !important;
+}
+
+html.vk-dark-mode a {
+  color: var(--vk-dm-link) !important;
+}
+
+/* 5. PHOTO PROTECTION - THE HIGHEST PRIORITY */
+
+/* Re-force transparency on anything that should show a photo */
+html.vk-dark-mode figure,
+html.vk-dark-mode picture,
+html.vk-dark-mode picture *,
+html.vk-dark-mode [class*="image"],
+html.vk-dark-mode [class*="media"],
+html.vk-dark-mode [class*="hero"],
+html.vk-dark-mode [class*="art-header"],
+html.vk-dark-mode [style*="background-image"],
+html.vk-dark-mode [style*="aspect-ratio"] {
+  background-color: transparent !important;
+}
+
+/* Ensure the image element itself is visible */
+html.vk-dark-mode img {
+  background-color: transparent !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* 6. Logo & Icon Fix - Ensure they are consistently white and visible */
+/* Target SVGs and very specific logo images only */
+html.vk-dark-mode header svg,
+html.vk-dark-mode [class*="Header"] svg:not([class*="photo"]):not([class*="image"]),
+html.vk-dark-mode [class*="logo"] svg,
+html.vk-dark-mode [class*="Logo"] svg,
+html.vk-dark-mode a[href="/"] svg,
+html.vk-dark-mode [class*="user"] svg,
+html.vk-dark-mode [class*="account"] svg,
+html.vk-dark-mode [class*="search"] svg,
+html.vk-dark-mode [class*="krant"] svg,
+html.vk-dark-mode img[src*="logo"],
+html.vk-dark-mode [class*="logo"] img:not([class*="photo"]) {
+  /* Force icons to white: brightness(0) makes them black, then invert(1) makes them white */
+  filter: brightness(0) invert(1) !important;
+  opacity: 1 !important;
+}
+
+/* ABSOLUTE PROTECTION: Prevent accidental inversion, but apply noticeable smart dimming */
+html.vk-dark-mode img:not([src*="logo"]),
+html.vk-dark-mode picture img,
+html.vk-dark-mode figure img,
+html.vk-dark-mode [class*="article"] img,
+html.vk-dark-mode [class*="image"] img,
+html.vk-dark-mode [class*="media"] img,
+html.vk-dark-mode video {
+  filter: brightness(0.7) contrast(1.1) !important;
+  transition: filter 0.2s ease-in-out !important;
+  cursor: pointer; /* Visual hint that it's interactive */
+}
+
+/* Restore full brightness on hover - using broad selectors to ensure it triggers */
+html.vk-dark-mode img:not([src*="logo"]):hover,
+html.vk-dark-mode video:hover,
+html.vk-dark-mode picture:hover img,
+html.vk-dark-mode figure:hover img,
+html.vk-dark-mode a:hover img {
+  filter: brightness(1) contrast(1) !important;
+  z-index: 10;
+}
+
+/* Specific fix for that pink checkmark/dot to keep it visible but maybe adjust color if needed */
+html.vk-dark-mode [class*="user"] span[class*="indicator"],
+html.vk-dark-mode [class*="account"] span[class*="indicator"] {
+  filter: none !important;
+}
+
+/* 7. Overlays & UI */
+html.vk-dark-mode [class*="menu"],
+html.vk-dark-mode [class*="modal"],
+html.vk-dark-mode [class*="overlay"],
+html.vk-dark-mode [role="dialog"],
+html.vk-dark-mode [role="menu"] {
+  background-color: var(--vk-dm-bg) !important;
+}
+
+html.vk-dark-mode button,
+html.vk-dark-mode input,
+html.vk-dark-mode select,
+html.vk-dark-mode textarea {
+  background-color: var(--vk-dm-bg-alt) !important;
+  color: var(--vk-dm-text) !important;
+  border: 1px solid var(--vk-dm-border) !important;
+}
+
+html.vk-dark-mode svg {
+  fill: currentColor;
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 200px;
+      padding: 15px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #ffffff;
+      color: #333333;
+    }
+    h2 {
+      font-size: 16px;
+      margin-top: 0;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+    }
+    .setting {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .label {
+      font-size: 14px;
+    }
+    select, input[type="checkbox"] {
+      cursor: pointer;
+    }
+    .theme-select {
+      width: 100%;
+      padding: 5px;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h2>VK Dark Mode</h2>
+  
+  <div class="setting">
+    <span class="label">Follow System Theme</span>
+    <input type="checkbox" id="followSystem">
+  </div>
+
+  <div class="setting" id="manual-setting">
+    <span class="label">Enable Dark Mode</span>
+    <input type="checkbox" id="enabled" checked>
+  </div>
+  
+  <div class="setting" style="flex-direction: column; align-items: flex-start;">
+    <span class="label">Theme Aesthetic</span>
+    <select id="theme" class="theme-select">
+      <option value="black">Deep Black (OLED)</option>
+      <option value="slate">Slate / Dark Grey</option>
+    </select>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
